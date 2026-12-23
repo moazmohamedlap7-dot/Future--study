@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elbata Elsha2ya</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
+        body { background: #fff; color: #181818; min-height: 100vh; display: flex; flex-direction: column; align-items: center; }
+        header { padding: 18px; text-align: center; }
+        header h1 { font-size: 2.5rem; }
+        main { flex: 1; display: flex; justify-content: center; align-items: center; width: 100%; padding: 10px 20px 28px; }
+        .screen { display: none; flex-direction: column; align-items: center; width: 100%; max-width: 500px; }
+        .screen.active { display: flex; }
+        .duck-svg { width: 320px; height: 320px; max-width: 85vw; }
+        .sunglasses { animation: drop 1s ease-out forwards; }
+        @keyframes drop { from { transform: translateY(-25px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+
+        .bubble-style {
+            cursor: pointer;
+            color: #2f3b8c;
+            background:
+                radial-gradient(circle at 25% 22%, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.1) 38%),
+                linear-gradient(135deg, rgba(125, 211, 252, 0.58), rgba(196, 181, 253, 0.58), rgba(249, 168, 212, 0.52));
+            border: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 10px 26px rgba(99, 102, 241, 0.18),
+                inset 0 2px 6px rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .bubble-style:hover {
+            transform: translateY(-3px) scale(1.02);
+            box-shadow:
+                0 14px 32px rgba(99, 102, 241, 0.26),
+                inset 0 2px 8px rgba(255, 255, 255, 0.95);
+        }
+
+        .bubble-continue {
+            margin-top: 10px;
+            font-size: 2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            padding: 14px 56px;
+            border-radius: 999px;
+        }
+
+        .projects-grid { display: flex; flex-direction: column; gap: 14px; width: 100%; }
+
+        .project-btn {
+            display: block;
+            padding: 15px 24px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 999px;
+        }
+
+        .back-btn {
+            margin-top: 20px;
+            padding: 10px 30px;
+            font-size: 1rem;
+            font-weight: 600;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body>
+    <header><h1>Elbata Elsha2ya</h1></header>
+    <main>
+        <div id="intro-section" class="screen active">
+            <svg class="duck-svg" viewBox="48 34 104 152" xmlns="http://www.w3.org/2000/svg">
+                <ellipse cx="100" cy="146" rx="46" ry="36" fill="#FFD93D" stroke="#222" stroke-width="4"/>
+                <path d="M 66 142 Q 86 128 104 146 Q 86 162 66 142 Z" fill="#F4C430" stroke="#222" stroke-width="3"/>
+                <circle cx="100" cy="84" r="36" fill="#FFD93D" stroke="#222" stroke-width="4"/>
+                <path d="M 95 49 Q 100 31 108 49" fill="#FFD93D" stroke="#222" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="86" cy="79" r="4.8" fill="#222"/>
+                <circle cx="114" cy="79" r="4.8" fill="#222"/>
+                <ellipse cx="100" cy="96" rx="15" ry="8.5" fill="#FF8C00" stroke="#222" stroke-width="3"/>
+                <g class="sunglasses">
+                    <line x1="56" y1="76" x2="66" y2="78" stroke="#000" stroke-width="3.6"/>
+                    <line x1="134" y1="78" x2="144" y2="76" stroke="#000" stroke-width="3.6"/>
+                    <line x1="95" y1="77" x2="105" y2="77" stroke="#000" stroke-width="4"/>
+                    <rect x="65" y="66" width="30" height="23" rx="6" fill="#111" stroke="#000" stroke-width="3"/>
+                    <rect x="105" y="66" width="30" height="23" rx="6" fill="#111" stroke="#000" stroke-width="3"/>
+                </g>
+            </svg>
+            <button id="continue-btn" class="bubble-style bubble-continue" type="button" onclick="goProjects()">continue</button>
+        </div>
+
+        <div id="projects-section" class="screen">
+            <div class="projects-grid">
+                <a href="project1.html" class="bubble-style project-btn">project 1</a>
+                <a href="project2.html" class="bubble-style project-btn">project 2</a>
+                <a href="project3.html" class="bubble-style project-btn">project 3</a>
+                <a href="project4.html" class="bubble-style project-btn">project 4</a>
+                <a href="project5.html" class="bubble-style project-btn">project 5</a>
+            </div>
+            <button class="bubble-style back-btn" type="button" onclick="goBack()">back</button>
+        </div>
+    </main>
+
+    <script>
+        function goProjects() {
+            document.getElementById('intro-section').classList.remove('active');
+            document.getElementById('projects-section').classList.add('active');
+        }
+
+        function goBack() {
+            document.getElementById('projects-section').classList.remove('active');
+            document.getElementById('intro-section').classList.add('active');
+        }
+    </script>
+</body>
+</html>
